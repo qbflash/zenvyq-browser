@@ -1,4 +1,6 @@
 name: Build Store Package
+permissions:
+  contents: write
 on:
   workflow_dispatch:
 jobs:
@@ -22,3 +24,9 @@ jobs:
         with:
           name: zenvyq-store-package
           path: Zenvyq-Browser-1.4.0.appx
+      - name: Publish release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.4.0
+          name: Zenvyq Browser 1.4.0
+          files: Zenvyq-Browser-1.4.0.appx
