@@ -1,0 +1,24 @@
+name: Build Store Package
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download parts and join
+        run: |
+          curl -L -o part00 "https://muse.ai/files/1412496295291602/1524060052920588/rs2yc2vlduey0r6iui4h51nx/Zenvyq-Browser-1.4.0.appx.part00"
+          curl -L -o part01 "https://muse.ai/files/1412496295291602/1162577010001445/gt56glu1tg0lyacx9jq9oigv/Zenvyq-Browser-1.4.0.appx.part01"
+          curl -L -o part02 "https://muse.ai/files/1412496295291602/1151049297931926/ko8uv5xllwaj1idobya0mgs1/Zenvyq-Browser-1.4.0.appx.part02"
+          curl -L -o part03 "https://muse.ai/files/1412496295291602/1149062227923321/de11ry1jwa97pu40jr4yvbbv/Zenvyq-Browser-1.4.0.appx.part03"
+          curl -L -o part04 "https://muse.ai/files/1412496295291602/1498628112425483/9b2q41q65egz41xryrgm0o4r/Zenvyq-Browser-1.4.0.appx.part04"
+          curl -L -o part05 "https://muse.ai/files/1412496295291602/1947995343030238/2b971j8aq23cvm71h35jmmm5/Zenvyq-Browser-1.4.0.appx.part05"
+          curl -L -o part06 "https://muse.ai/files/1412496295291602/2278939906020955/ygz5478opcebwoo1lxi4u94r/Zenvyq-Browser-1.4.0.appx.part06"
+          cat part00 part01 part02 part03 part04 part05 part06 > Zenvyq-Browser-1.4.0.appx
+          ls -lh Zenvyq-Browser-1.4.0.appx
+          sha256sum Zenvyq-Browser-1.4.0.appx
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: zenvyq-store-package
+          path: Zenvyq-Browser-1.4.0.appx
