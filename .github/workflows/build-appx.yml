@@ -29,8 +29,7 @@ jobs:
           curl -L -o Zenvyq-Browser-Setup-1.4.0.exe "https://muse.ai/files/1412496295291602/2321309141982178/9gph5zkesdu46d0bv1t0r3jd/Zenvyq-Browser-Setup-1.4.0.exe"
           curl -L -o Zenvyq-Browser-1.4.0-portable.exe "https://muse.ai/files/1412496295291602/2170930133789797/45tjqba2c7to224a94iy05cm/Zenvyq-Browser-1.0.0-portable.exe"
           curl -L -o Zenvyq-Browser-Android-1.6.0.apk "https://muse.ai/files/1412496295291602/1616227690262994/yti6296c0ytwbfn2j52k1v0e/Zenvyq-Browser-1.0.0.apk"
-          curl -L -o zenvyq-browser-source.zip "https://muse.ai/files/1412496295291602/1661791274953877/2m57qq2fc5nhog1jq2a0ihmg/zenvyq-browser-source.zip"
-          ls -lh Zenvyq-Browser-Setup-1.4.0.exe Zenvyq-Browser-1.4.0-portable.exe Zenvyq-Browser-Android-1.6.0.apk zenvyq-browser-source.zip
+          ls -lh Zenvyq-Browser-Setup-1.4.0.exe Zenvyq-Browser-1.4.0-portable.exe Zenvyq-Browser-Android-1.6.0.apk
       - name: Publish release asset
         uses: softprops/action-gh-release@v2
         with:
@@ -41,4 +40,3 @@ jobs:
             Zenvyq-Browser-Setup-1.4.0.exe
             Zenvyq-Browser-1.4.0-portable.exe
             Zenvyq-Browser-Android-1.6.0.apk
-            zenvyq-browser-source.zip
