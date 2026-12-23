@@ -1,4 +1,4 @@
-name: Build Store Package
+name: Publish Release
 permissions:
   contents: write
 on:
@@ -7,36 +7,23 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Download parts and join
-        run: |
-          curl -L -o part00 "https://muse.ai/files/1412496295291602/1524060052920588/rs2yc2vlduey0r6iui4h51nx/Zenvyq-Browser-1.4.0.appx.part00"
-          curl -L -o part01 "https://muse.ai/files/1412496295291602/1162577010001445/gt56glu1tg0lyacx9jq9oigv/Zenvyq-Browser-1.4.0.appx.part01"
-          curl -L -o part02 "https://muse.ai/files/1412496295291602/1151049297931926/ko8uv5xllwaj1idobya0mgs1/Zenvyq-Browser-1.4.0.appx.part02"
-          curl -L -o part03 "https://muse.ai/files/1412496295291602/1149062227923321/de11ry1jwa97pu40jr4yvbbv/Zenvyq-Browser-1.4.0.appx.part03"
-          curl -L -o part04 "https://muse.ai/files/1412496295291602/1498628112425483/9b2q41q65egz41xryrgm0o4r/Zenvyq-Browser-1.4.0.appx.part04"
-          curl -L -o part05 "https://muse.ai/files/1412496295291602/1947995343030238/2b971j8aq23cvm71h35jmmm5/Zenvyq-Browser-1.4.0.appx.part05"
-          curl -L -o part06 "https://muse.ai/files/1412496295291602/2278939906020955/ygz5478opcebwoo1lxi4u94r/Zenvyq-Browser-1.4.0.appx.part06"
-          cat part00 part01 part02 part03 part04 part05 part06 > Zenvyq-Browser-1.4.0.appx
-          ls -lh Zenvyq-Browser-1.4.0.appx
-          sha256sum Zenvyq-Browser-1.4.0.appx
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: zenvyq-store-package
-          path: Zenvyq-Browser-1.4.0.appx
       - name: Download release assets
         run: |
-          curl -L -o Zenvyq-Browser-Setup-1.4.0.exe "https://muse.ai/files/1412496295291602/2321309141982178/9gph5zkesdu46d0bv1t0r3jd/Zenvyq-Browser-Setup-1.4.0.exe"
-          curl -L -o Zenvyq-Browser-1.4.0-portable.exe "https://muse.ai/files/1412496295291602/2170930133789797/45tjqba2c7to224a94iy05cm/Zenvyq-Browser-1.0.0-portable.exe"
-          curl -L -o Zenvyq-Browser-Android-1.6.0.apk "https://muse.ai/files/1412496295291602/1616227690262994/yti6296c0ytwbfn2j52k1v0e/Zenvyq-Browser-1.0.0.apk"
-          ls -lh Zenvyq-Browser-Setup-1.4.0.exe Zenvyq-Browser-1.4.0-portable.exe Zenvyq-Browser-Android-1.6.0.apk
-      - name: Publish release asset
+          curl -L -o Zenvyq-Browser-Setup-1.5.0.exe "https://muse.ai/files/1412496295291602/1251600100524701/whxrmoplpkgyzfy68p8ggo4q/Zenvyq-Browser-Setup-1.5.0.exe"
+          curl -L -o Zenvyq-Browser-1.5.0-portable.exe "https://muse.ai/files/1412496295291602/1109290268857670/45svkqnm7hxtugm1n9txrhoz/Zenvyq-Browser-1.0.0-portable.exe"
+          curl -L -o Zenvyq-Browser-Android-1.7.0.apk "https://muse.ai/files/1412496295291602/1524210529622959/yib8hp2g5jzxtypebomb6kta/Zenvyq-Browser-1.0.0.apk"
+          ls -lh Zenvyq-Browser-Setup-1.5.0.exe Zenvyq-Browser-1.5.0-portable.exe Zenvyq-Browser-Android-1.7.0.apk
+          sha256sum Zenvyq-Browser-Setup-1.5.0.exe Zenvyq-Browser-1.5.0-portable.exe Zenvyq-Browser-Android-1.7.0.apk
+      - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.4.0
-          name: Zenvyq Browser 1.4.0
+          tag_name: v1.5.0
+          name: Zenvyq Browser 1.5.0 — Security Release
+          body: |
+            Security release. Desktop 1.5.0 + Android 1.7.0.
+            HTTPS-Only Mode, Secure DNS (desktop), malware/phishing blocking, third-party cookies blocked, WebRTC IP-leak protection, permission hardening, download protection, security dashboard, update checker, Strict Privacy Mode.
+            Microsoft Store 1.4.0 is in certification separately.
           files: |
-            Zenvyq-Browser-1.4.0.appx
-            Zenvyq-Browser-Setup-1.4.0.exe
-            Zenvyq-Browser-1.4.0-portable.exe
-            Zenvyq-Browser-Android-1.6.0.apk
+            Zenvyq-Browser-Setup-1.5.0.exe
+            Zenvyq-Browser-1.5.0-portable.exe
+            Zenvyq-Browser-Android-1.7.0.apk
