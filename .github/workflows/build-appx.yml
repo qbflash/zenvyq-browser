@@ -9,21 +9,19 @@ jobs:
     steps:
       - name: Download release assets
         run: |
-          curl -L -o Zenvyq-Browser-Setup-1.5.0.exe "https://muse.ai/files/1412496295291602/1251600100524701/whxrmoplpkgyzfy68p8ggo4q/Zenvyq-Browser-Setup-1.5.0.exe"
-          curl -L -o Zenvyq-Browser-1.5.0-portable.exe "https://muse.ai/files/1412496295291602/1109290268857670/45svkqnm7hxtugm1n9txrhoz/Zenvyq-Browser-1.0.0-portable.exe"
-          curl -L -o Zenvyq-Browser-Android-1.7.0.apk "https://muse.ai/files/1412496295291602/1524210529622959/yib8hp2g5jzxtypebomb6kta/Zenvyq-Browser-1.0.0.apk"
-          ls -lh Zenvyq-Browser-Setup-1.5.0.exe Zenvyq-Browser-1.5.0-portable.exe Zenvyq-Browser-Android-1.7.0.apk
-          sha256sum Zenvyq-Browser-Setup-1.5.0.exe Zenvyq-Browser-1.5.0-portable.exe Zenvyq-Browser-Android-1.7.0.apk
+          curl -L -o Zenvyq-Browser-Setup-1.5.2.exe "https://muse.ai/files/1412496295291602/1869368104310755/vrn5gzldl42wjsfmyuiv1rww/Zenvyq-Browser-Setup-1.5.2.exe"
+          curl -L -o Zenvyq-Browser-1.5.2-portable.exe "https://muse.ai/files/1412496295291602/1826933285179451/l2v8ij908i8q9lvflcgzrnp4/Zenvyq-Browser-1.0.0-portable.exe"
+          curl -L -o Zenvyq-Browser-Android-1.7.3.apk "https://muse.ai/files/1412496295291602/2313754882893669/mcxyhgtij9utbwmirg11c9p9/Zenvyq-Browser-1.0.0.apk"
+          ls -lh Zenvyq-Browser-Setup-1.5.2.exe Zenvyq-Browser-1.5.2-portable.exe Zenvyq-Browser-Android-1.7.3.apk
+          sha256sum Zenvyq-Browser-Setup-1.5.2.exe Zenvyq-Browser-1.5.2-portable.exe Zenvyq-Browser-Android-1.7.3.apk
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.5.0
-          name: Zenvyq Browser 1.5.0 — Security Release
+          tag_name: v1.5.2
+          name: Zenvyq Browser 1.5.2 — Security + Shield Release
           body: |
-            Security release. Desktop 1.5.0 + Android 1.7.0.
-            HTTPS-Only Mode, Secure DNS (desktop), malware/phishing blocking, third-party cookies blocked, WebRTC IP-leak protection, permission hardening, download protection, security dashboard, update checker, Strict Privacy Mode.
-            Microsoft Store 1.4.0 is in certification separately.
+            Security audit fixes (privilege, cookie, encryption, intent, backup) + general ad-blocking upgrade across news/streaming/file-host/search/social/e-commerce; HTTPS-Only, Secure DNS, malware/phishing blocking. Android 1.7.3. Microsoft Store 1.4.0 in certification separately.
           files: |
-            Zenvyq-Browser-Setup-1.5.0.exe
-            Zenvyq-Browser-1.5.0-portable.exe
-            Zenvyq-Browser-Android-1.7.0.apk
+            Zenvyq-Browser-Setup-1.5.2.exe
+            Zenvyq-Browser-1.5.2-portable.exe
+            Zenvyq-Browser-Android-1.7.3.apk
