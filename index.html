@@ -20,10 +20,10 @@
    only after the Store listing is published.
    ============================================================ */
 const CONFIG = {
-  versions: { windows: "1.4.0", android: "1.6.0" },
-  windowsSetup:    "https://github.com/qbflash/zenvyq-browser/releases/download/v1.4.0/Zenvyq-Browser-Setup-1.4.0.exe",
-  windowsPortable: "https://github.com/qbflash/zenvyq-browser/releases/download/v1.4.0/Zenvyq-Browser-1.4.0-portable.exe",
-  androidApk:      "https://github.com/qbflash/zenvyq-browser/releases/download/v1.4.0/Zenvyq-Browser-Android-1.6.0.apk",
+  versions: { windows: "1.5.0", android: "1.7.0" },
+  windowsSetup:    "https://github.com/qbflash/zenvyq-browser/releases/download/v1.5.0/Zenvyq-Browser-Setup-1.5.0.exe",
+  windowsPortable: "https://github.com/qbflash/zenvyq-browser/releases/download/v1.5.0/Zenvyq-Browser-1.5.0-portable.exe",
+  androidApk:      "https://github.com/qbflash/zenvyq-browser/releases/download/v1.5.0/Zenvyq-Browser-Android-1.7.0.apk",
   microsoftStore:  "https://apps.microsoft.com/detail/9PB150JFHG3C",
   storeLive:       false,
   github:          "https://github.com/qbflash/zenvyq-browser"
@@ -220,7 +220,7 @@ footer{background:#f7fafc;border-top:1px solid var(--line);padding:64px 0 40px;f
 
 <div class="stats">
   <div class="stats-in">
-    <div class="stat"><b>149k<em>+</em></b><span>ad &amp; tracker rules built in</span></div>
+    <div class="stat"><b>154k<em>+</em></b><span>ad &amp; tracker rules built in</span></div>
     <div class="stat"><b>16<em>×</em></b><span>parallel Turbo download connections</span></div>
     <div class="stat"><b>0</b><span>accounts, ads or telemetry</span></div>
     <div class="stat"><b>2</b><span>platforms — Windows &amp; Android</span></div>
@@ -238,6 +238,8 @@ footer{background:#f7fafc;border-top:1px solid var(--line);padding:64px 0 40px;f
         <li>YouTube ads hidden, skipped and muted automatically</li>
         <li>Tracking parameters stripped from links you open</li>
         <li>Download-gateway pages keep working — real buttons stay, fake ones go</li>
+        <li>HTTPS-Only Mode, Secure DNS and malware/phishing site warnings</li>
+        <li>Third-party cookies blocked, download protection for executable files</li>
       </ul>
     </div>
     <div class="shot reveal"><img src="assets/shot-newtab-dark.png" alt="Zenvyq Browser in dark theme"></div>
@@ -338,7 +340,7 @@ footer{background:#f7fafc;border-top:1px solid var(--line);padding:64px 0 40px;f
     <details><summary>Is Zenvyq really free?</summary><p>Yes — completely free on Windows and Android, with no premium tier, no ads of our own and no account. Zenvyq is built by Zenvyq International as a fast, clean alternative browser.</p></details>
     <details><summary>What engine does it use?</summary><p>Chromium — the same open-source engine behind Chrome. On Windows Zenvyq is built with Electron/Chromium; on Android it uses the Chromium-based system WebView. Your favorite sites work exactly as you expect, and Google is the default search engine (DuckDuckGo and Bing are one tap away in Settings).</p></details>
     <details><summary>Why does Windows show a blue warning?</summary><p>That SmartScreen screen appears for any new Windows app that doesn't yet have a paid code-signing certificate and download reputation — it doesn't mean the app is harmful. Click "More info" → "Run anyway". A Microsoft Store version is on the way, and Store installs never show this warning.</p></details>
-    <details><summary>How good is the ad blocker?</summary><p>Shield uses EasyList, EasyPrivacy and uBlock Origin filter lists — about 149,000 rules — plus click-trap defense against fake Download buttons and popunders, and YouTube ad skipping/muting. No blocker removes 100% of ads (especially ones a site inserts into its own video stream), but everyday browsing becomes dramatically cleaner. If a site ever breaks, one tap in the Shield panel pauses blocking there.</p></details>
+    <details><summary>How good is the ad blocker?</summary><p>Shield uses EasyList, EasyPrivacy and uBlock Origin filter lists — about 154,000 rules — plus click-trap defense against fake Download buttons and popunders, and YouTube ad skipping/muting. No blocker removes 100% of ads (especially ones a site inserts into its own video stream), but everyday browsing becomes dramatically cleaner. If a site ever breaks, one tap in the Shield panel pauses blocking there.</p></details>
     <details><summary>What is Turbo download?</summary><p>Turbo downloads large files through up to 16 parallel connections at once. When a server limits speed per connection — very common on file-hosting and movie sites — Turbo multiplies your speed. Final speed still depends on your internet connection and the server.</p></details>
     <details><summary>Does Zenvyq collect my data?</summary><p>No. There is no account, no telemetry and no analytics. History, bookmarks, downloads and settings live only on your device. The browser contacts filter-list providers weekly to update ad-blocking rules, and fetches site icons — that's it.</p></details>
     <details><summary>What do I need to run it?</summary><p>Windows 10 or 11 (64-bit) for the PC version — about 97 MB to download. Android 7.0 or newer for the phone version — just 1.8 MB.</p></details>
