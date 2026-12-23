@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zenvyq Browser — Fast. Clean. Ad-free.</title>
 <meta name="description" content="Download Zenvyq Browser for Windows and Android. Chromium-powered, with a built-in ad blocker, Turbo multi-connection downloads, Zen Split, Workspaces and light/dark themes. Free, no account, no telemetry.">
@@ -20,10 +22,10 @@
    only after the Store listing is published.
    ============================================================ */
 const CONFIG = {
-  versions: { windows: "1.5.0", android: "1.7.0" },
-  windowsSetup:    "https://github.com/qbflash/zenvyq-browser/releases/download/v1.5.0/Zenvyq-Browser-Setup-1.5.0.exe",
-  windowsPortable: "https://github.com/qbflash/zenvyq-browser/releases/download/v1.5.0/Zenvyq-Browser-1.5.0-portable.exe",
-  androidApk:      "https://github.com/qbflash/zenvyq-browser/releases/download/v1.5.0/Zenvyq-Browser-Android-1.7.0.apk",
+  versions: { windows: "1.5.2", android: "1.7.3" },
+  windowsSetup:    "https://github.com/qbflash/zenvyq-browser/releases/download/v1.5.2/Zenvyq-Browser-Setup-1.5.2.exe",
+  windowsPortable: "https://github.com/qbflash/zenvyq-browser/releases/download/v1.5.2/Zenvyq-Browser-1.5.2-portable.exe",
+  androidApk:      "https://github.com/qbflash/zenvyq-browser/releases/download/v1.5.2/Zenvyq-Browser-Android-1.7.3.apk",
   microsoftStore:  "https://apps.microsoft.com/detail/9PB150JFHG3C",
   storeLive:       false,
   github:          "https://github.com/qbflash/zenvyq-browser"
@@ -308,6 +310,7 @@ footer{background:#f7fafc;border-top:1px solid var(--line);padding:64px 0 40px;f
     Prefer installing from the Microsoft Store?<br>
     <button class="btn" id="storeBtn" disabled>Microsoft Store — coming soon</button>
   </div>
+  <p style="text-align:center;font-size:13px;color:#5b6b62;word-break:break-all;max-width:760px;margin:18px auto 0">SHA-256 checksums<br>Setup 1.5.2: 8f731fd1306e55bb39ce30d06528675b396f939e6f17e4f1ed26b2d829b6b537<br>Portable 1.5.2: e553ffdcd0541949341e8ea1f07eac7591d8e1dfad6525e580b963633f68ec1e<br>Android 1.7.3: b48f92236c40af0cfd7ac872f83c3fbc176d7eb9696e2494277e76d8859f02da</p>
 </section>
 
 <section id="install">
