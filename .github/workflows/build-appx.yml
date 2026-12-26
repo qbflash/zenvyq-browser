@@ -9,19 +9,42 @@ jobs:
     steps:
       - name: Download release assets
         run: |
-          curl -L -o Zenvyq-Browser-Setup-1.5.2.exe "https://muse.ai/files/1412496295291602/1869368104310755/vrn5gzldl42wjsfmyuiv1rww/Zenvyq-Browser-Setup-1.5.2.exe"
-          curl -L -o Zenvyq-Browser-1.5.2-portable.exe "https://muse.ai/files/1412496295291602/1826933285179451/l2v8ij908i8q9lvflcgzrnp4/Zenvyq-Browser-1.0.0-portable.exe"
-          curl -L -o Zenvyq-Browser-Android-1.7.3.apk "https://muse.ai/files/1412496295291602/2313754882893669/mcxyhgtij9utbwmirg11c9p9/Zenvyq-Browser-1.0.0.apk"
-          ls -lh Zenvyq-Browser-Setup-1.5.2.exe Zenvyq-Browser-1.5.2-portable.exe Zenvyq-Browser-Android-1.7.3.apk
-          sha256sum Zenvyq-Browser-Setup-1.5.2.exe Zenvyq-Browser-1.5.2-portable.exe Zenvyq-Browser-Android-1.7.3.apk
+          curl -L -o Zenvyq-Browser-Setup-1.6.2.exe "https://muse.ai/files/1412496295291602/2314182122470543/v8qph65x7fizbvt7ztw1p573/Zenvyq-Browser-Setup-1.6.2.exe"
+          curl -L -o Zenvyq-Browser-1.6.2-portable.exe "https://muse.ai/files/1412496295291602/1662384258997460/1tdorjocu7vy4z7dlq5zalhz/Zenvyq-Browser-1.6.2-portable.exe"
+          curl -L -o Zenvyq-Browser-Android-1.8.7.apk "https://muse.ai/files/1412496295291602/1920757525784808/633gw3fv8v1g8x7sei433fwt/Zenvyq-Browser-Android-1.8.7.apk"
+          ls -lh Zenvyq-Browser-Setup-1.6.2.exe Zenvyq-Browser-1.6.2-portable.exe Zenvyq-Browser-Android-1.8.7.apk
+          echo "8a727c25821c7fec6d7a52b9eb2a61217815905e0a5fe0746cbc4514fe283a84  Zenvyq-Browser-Setup-1.6.2.exe" | sha256sum -c -
+          echo "8c98b24745eab14ac5757790f5fb8b29aa87150e01de79d7666648992f2bef01  Zenvyq-Browser-1.6.2-portable.exe" | sha256sum -c -
+          echo "8b8dcbbb1eb17740baec2b1988ca64c9f1541558f277278a3bd99602a6946102  Zenvyq-Browser-Android-1.8.7.apk" | sha256sum -c -
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.5.2
-          name: Zenvyq Browser 1.5.2 — Security + Shield Release
+          tag_name: v1.6.2
+          name: Zenvyq Browser 1.6.2 + Android 1.8.7
           body: |
-            Security audit fixes (privilege, cookie, encryption, intent, backup) + general ad-blocking upgrade across news/streaming/file-host/search/social/e-commerce; HTTPS-Only, Secure DNS, malware/phishing blocking. Android 1.7.3. Microsoft Store 1.4.0 in certification separately.
+            Zenvyq Browser 1.6.2 for Windows and Zenvyq Browser Android 1.8.7.
+
+            What's new:
+            - Theme improvements
+            - Permissions improvements
+            - Safety Shield
+            - VPN
+            - Paste Guard
+            - Load-shedding
+            - Direct update
+
+            Downloads:
+            - Zenvyq-Browser-Setup-1.6.2.exe - Windows installer
+            - Zenvyq-Browser-1.6.2-portable.exe - Windows portable
+            - Zenvyq-Browser-Android-1.8.7.apk - Android
+
+            SHA-256 checksums:
+            Zenvyq-Browser-Setup-1.6.2.exe: 8a727c25821c7fec6d7a52b9eb2a61217815905e0a5fe0746cbc4514fe283a84
+            Zenvyq-Browser-1.6.2-portable.exe: 8c98b24745eab14ac5757790f5fb8b29aa87150e01de79d7666648992f2bef01
+            Zenvyq-Browser-Android-1.8.7.apk: 8b8dcbbb1eb17740baec2b1988ca64c9f1541558f277278a3bd99602a6946102
+
+            Note: Windows SmartScreen may show a warning for this new release. Verify the SHA-256 checksum above before running, then choose More info and Run anyway if you trust this download.
           files: |
-            Zenvyq-Browser-Setup-1.5.2.exe
-            Zenvyq-Browser-1.5.2-portable.exe
-            Zenvyq-Browser-Android-1.7.3.apk
+            Zenvyq-Browser-Setup-1.6.2.exe
+            Zenvyq-Browser-1.6.2-portable.exe
+            Zenvyq-Browser-Android-1.8.7.apk
