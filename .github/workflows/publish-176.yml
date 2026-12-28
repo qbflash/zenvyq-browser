@@ -1,0 +1,20 @@
+name: Publish Release 1.7.6
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download and verify
+        run: |
+          curl -L --fail -o Zenvyq-Browser-Setup-1.7.6.exe "https://muse.ai/files/1412496295291602/2664378214033649/4b7crpq7luvzcsh2ojuzomt4/Zenvyq-Browser-Setup-1.7.6.exe"
+          curl -L --fail -o Zenvyq-Browser-1.7.6-portable.exe "https://muse.ai/files/1412496295291602/1646323723486990/miwbcr25du4pyi33abo48tkx/Zenvyq-Browser-1.7.6-portable.exe"
+          echo "0708db9d367b7f13b5a7a5b68c3033593823493a3e21b934b3a72f91d49f5c22  Zenvyq-Browser-Setup-1.7.6.exe" | sha256sum -c -
+          echo "5ae3c8d9fd0a6156503d9ae13e276b269914e19fb59a5608e4550be082fbe252  Zenvyq-Browser-1.7.6-portable.exe" | sha256sum -c -
+          ls -lh
+      - name: Upload to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload v1.7.6 Zenvyq-Browser-Setup-1.7.6.exe Zenvyq-Browser-1.7.6-portable.exe --clobber --repo qbflash/zenvyq-browser
