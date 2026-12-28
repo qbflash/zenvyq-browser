@@ -1,0 +1,21 @@
+name: Publish 1.7.8 exes
+on:
+  push:
+    paths:
+      - ".github/workflows/publish-178.yml"
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download, verify and upload
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          curl -L -o Zenvyq-Browser-Setup-1.7.8.exe "https://muse.ai/files/1412496295291602/1913558116444154/gm3o3vwqkfeqvrltbigqopr7/Zenvyq-Browser-Setup-1.7.8.exe"
+          curl -L -o Zenvyq-Browser-1.7.8-portable.exe "https://muse.ai/files/1412496295291602/1879931696374713/6jwokydrb1hz8rzii6qg3r0a/Zenvyq-Browser-1.7.8-portable.exe"
+          echo "a46920aa59974f583e173aaeb91fec1fa508f8cdf3cd3c8367c06573e06697ef  Zenvyq-Browser-Setup-1.7.8.exe" | sha256sum -c -
+          echo "530baf12d5219ae03fb425bc4ff4d194dec5f388ce20d589880ba310f398597a  Zenvyq-Browser-1.7.8-portable.exe" | sha256sum -c -
+          gh release upload v1.7.8 Zenvyq-Browser-Setup-1.7.8.exe Zenvyq-Browser-1.7.8-portable.exe --clobber --repo qbflash/zenvyq-browser
