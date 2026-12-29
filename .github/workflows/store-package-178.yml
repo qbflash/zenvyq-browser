@@ -1,0 +1,27 @@
+name: Store Package 1.7.8
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download parts and assemble
+        run: |
+          set -euo pipefail
+          curl -fL -o part00 "https://muse.ai/files/1412496295291602/2149567932356189/w9aej1khjd9pd7zlpylulck7/Zenvyq-Browser-1.7.8.appx.part00"
+          curl -fL -o part01 "https://muse.ai/files/1412496295291602/1849427582991272/c8wo5a4spvv91lles2w77z1r/Zenvyq-Browser-1.7.8.appx.part01"
+          curl -fL -o part02 "https://muse.ai/files/1412496295291602/4848028485429500/jk4onxrubkyweowm6gxiig3y/Zenvyq-Browser-1.7.8.appx.part02"
+          curl -fL -o part03 "https://muse.ai/files/1412496295291602/1814247312993799/yofs2cjzc3of5jq0m4ff5lp2/Zenvyq-Browser-1.7.8.appx.part03"
+          curl -fL -o part04 "https://muse.ai/files/1412496295291602/2237022707175101/szc9f5rgktzol5nppgo3qa87/Zenvyq-Browser-1.7.8.appx.part04"
+          curl -fL -o part05 "https://muse.ai/files/1412496295291602/30359402613747235/f3u4svq37i7udovp6t7pxlyl/Zenvyq-Browser-1.7.8.appx.part05"
+          curl -fL -o part06 "https://muse.ai/files/1412496295291602/2297837550778490/akpj94rj7igz3cbq1158a3pl/Zenvyq-Browser-1.7.8.appx.part06"
+          cat part00 part01 part02 part03 part04 part05 part06 > Zenvyq-Browser-1.7.8.appx
+          echo "fbdc2109c540a239685426dac48b2714894dc9f995ffb2a8f20b1cc4e925c6c4  Zenvyq-Browser-1.7.8.appx" | sha256sum -c -
+          ls -lh Zenvyq-Browser-1.7.8.appx
+      - name: Create draft release and upload
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create store-1.7.8-temp --repo "$GITHUB_REPOSITORY" --draft --title "Store 1.7.8 temp" --notes "Temporary package transfer" Zenvyq-Browser-1.7.8.appx
